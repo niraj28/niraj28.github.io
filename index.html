@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niraj Kumar · Backend Engineer</title>
+<meta name="description" content="Niraj Kumar, senior backend engineer in Bengaluru. Java, Spring Boot, GCP, distributed systems and LLM agents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#15181d; --muted:#5d6470; --line:#e6e3dc;
+  --accent:#0f6b5c; --accent-soft:#e2f0ec; --mark:#d9822b;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1114; --surface:#161a1f; --ink:#e8eaed; --muted:#9aa3ae; --line:#262c33;
+  --accent:#5cc4ae; --accent-soft:#16302b; --mark:#f0a75a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1114; --surface:#161a1f; --ink:#e8eaed; --muted:#9aa3ae; --line:#262c33;
+  --accent:#5cc4ae; --accent-soft:#16302b; --mark:#f0a75a; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 max(16px,4vw)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:var(--mono);font-weight:500;text-decoration:none;font-size:15px}
+.logo span{color:var(--accent)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px}
+nav ul a{text-decoration:none;color:var(--muted)}
+nav ul a:hover{color:var(--ink)}
+
+header.hero{padding:88px 0 64px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.eyebrow{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.02em;margin:0 0 14px}
+.eyebrow::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:1px;box-shadow:0 0 0 4px var(--accent-soft)}
+h1{font-size:clamp(38px,6vw,60px);line-height:1.05;letter-spacing:-.03em;margin:0 0 18px;font-weight:700}
+.lede{font-size:clamp(18px,2.2vw,21px);color:var(--muted);max-width:34ch;margin:0 0 30px}
+.lede strong{color:var(--ink);font-weight:600}
+.portrait{width:200px;height:200px;border-radius:24px;object-fit:cover;border:1px solid var(--line);background:var(--surface)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--surface)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.stat{padding:22px 22px 20px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em;font-weight:700}
+.stat span{font-size:14px;color:var(--muted);line-height:1.4;display:block;margin-top:2px}
+
+section{padding:80px 0 0}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:28px}
+.sec-head .num{font-family:var(--mono);font-size:13px;color:var(--accent)}
+h2{font-size:28px;letter-spacing:-.02em;margin:0;font-weight:700}
+
+.work{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card .tag{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.card h3{font-size:19px;margin:0;letter-spacing:-.01em;line-height:1.3}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.card .result{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font-family:var(--mono);font-size:13px;color:var(--accent)}
+
+.timeline{border-left:2px solid var(--line);margin-left:6px}
+.job{position:relative;padding:0 0 36px 28px}
+.job::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--muted)}
+.job.now::before{border-color:var(--accent);background:var(--accent)}
+.job-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.job h3{font-size:19px;margin:0;letter-spacing:-.01em}
+.job .co{color:var(--accent);font-weight:600}
+.job .when{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.job ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:15.5px}
+.job li{margin:4px 0}
+.job li strong{color:var(--ink);font-weight:600}
+
+.skills{display:grid;grid-template-columns:180px 1fr;gap:14px 24px;align-items:start}
+.skills dt{font-weight:600;font-size:15px;padding-top:5px}
+.skills dd{margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-family:var(--mono);font-size:13px;padding:5px 10px;border-radius:7px;background:var(--surface);border:1px solid var(--line)}
+
+.contact{margin:80px 0 0;padding:44px;border-radius:20px;background:var(--ink);color:var(--bg);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.contact h2{color:var(--bg)}
+.contact p{margin:8px 0 0;opacity:.75;max-width:46ch}
+.contact .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.contact .links{display:flex;flex-direction:column;gap:10px}
+.contact .links .btn.ghost{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 35%,transparent)}
+footer{padding:36px 0 48px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media (max-width:760px){
+  nav ul{display:none}
+  header.hero{grid-template-columns:1fr;padding:48px 0 40px;gap:28px}
+  .portrait{order:-1;width:112px;height:112px;border-radius:18px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(2){border-right:0}
+  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .work{grid-template-columns:1fr}
+  .skills{grid-template-columns:1fr;gap:6px}
+  .skills dd{margin-bottom:14px}
+  .contact{grid-template-columns:1fr;padding:28px}
+  section{padding-top:60px}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">niraj<span>.</span>kumar</a>
+  <ul>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<main class="wrap" id="top">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Senior Backend Engineer · Factori · Bengaluru</p>
+      <h1>Niraj Kumar</h1>
+      <p class="lede">I build <strong>high-scale Java and Spring services</strong> on GCP and OCI: geo-spatial data platforms, distributed caches, event-driven pipelines and <strong>production LLM agents</strong>.</p>
+      <div class="ctas">
+        <a class="btn primary" href="mailto:nirajkmr28@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/niraj-kumar-67b840100/">LinkedIn</a>
+        <a class="btn" href="https://stackoverflow.com/users/10633922/niraj-kumar">Stack Overflow</a>
+      </div>
+    </div>
+    <img class="portrait" src="assets/portrait.jpg" alt="Niraj Kumar">
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b>8 yrs</b><span>building backend systems</span></div>
+    <div class="stat"><b>7.5×</b><span>faster campaign planning</span></div>
+    <div class="stat"><b>1.18M</b><span>screens moved to PostGIS</span></div>
+    <div class="stat"><b>9M</b><span>receipts processed in 20 days</span></div>
+  </div>
+
+  <section id="work">
+    <div class="sec-head"><span class="num">01</span><h2>Selected work</h2></div>
+    <div class="work">
+      <article class="card">
+        <span class="tag">Factori · LLM agents</span>
+        <h3>Media-planning agent on Gemini and Google ADK</h3>
+        <p>Turns plain-English briefs into map filters and scored media plans using 23 tools on Cloud Run. Spend consent, grounded numbers and guardrails are enforced in code, not in the prompt.</p>
+        <div class="result">220 offline tests · 32/32 live evals</div>
+      </article>
+      <article class="card">
+        <span class="tag">Factori · Geo-spatial data</span>
+        <h3>1.18M-screen inventory, BigQuery → Postgres + PostGIS</h3>
+        <p>Compared five data stores, then built workspace-partitioned tables, a GIN facet index, trigram search and MVT vector tiles.</p>
+        <div class="result">Search payload 167 MB → 83 MB</div>
+      </article>
+      <article class="card">
+        <span class="tag">Factori · Performance</span>
+        <h3>Campaign planner latency</h3>
+        <p>Ran BigQuery jobs in parallel, batched SQL and chunked Elasticsearch queries. Also caught a silent failure that returned all-zero audience scores.</p>
+        <div class="result">952 s → 127 s (7.5× faster)</div>
+      </article>
+      <article class="card">
+        <span class="tag">Oracle Health · Caching</span>
+        <h3>Two-layer distributed cache for authorization</h3>
+        <p>Caffeine L1 plus OCI Redis L2 with negative caching, TTLs and fallbacks. Moved break-the-glass sessions to a TTL-based, L2-first design.</p>
+        <div class="result">30% less database load</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head"><span class="num">02</span><h2>Experience</h2></div>
+    <div class="timeline">
+      <div class="job now">
+        <div class="job-top"><h3>Senior Software Engineer · <span class="co">Factori</span></h3><span class="when">May 2026 – now</span></div>
+        <ul>
+          <li><strong>Built the OOH Planner backend on my own:</strong> 40+ REST APIs for inventory search, packages, audience insights and a campaign planner that ranks screens by audience, traffic and daypart.</li>
+          <li>Designed a <strong>signup fraud-verification service</strong> on Pub/Sub and Cloud Run with headless Chromium, DNS and threat-intel checks, and a DLQ.</li>
+          <li>Rebuilt the <strong>CM360 offline-conversions pipeline</strong> on OAuth2 and dfareporting v5 (~1.45M conversions per pixel per week).</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-top"><h3>Senior Member of Technical Staff · <span class="co">Oracle Health</span></h3><span class="when">Apr 2024 – Apr 2026</span></div>
+        <ul>
+          <li>Designed a Caffeine + OCI Redis cache that <strong>cut database load by 30%</strong>, and added cache metrics to authorization flows.</li>
+          <li>Led the Detailed Design Review for scalability, security and cross-region architecture, and the Splunk → OCI Logging Analytics gap analysis.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-top"><h3>Software Engineer 2 · <span class="co">Quotient Technology</span></h3><span class="when">Aug 2021 – Apr 2024</span></div>
+        <ul>
+          <li>Built a multithreaded Spring Batch job that <strong>processed 9M receipts into Kafka</strong> within a 20-day deadline.</li>
+          <li><strong>Cut high-response-time incidents by 60%</strong> by fixing latency and OOM issues with Grafana, GCeasy and FastThread.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <div class="job-top"><h3>Software Engineer · <span class="co">Azuga</span></h3><span class="when">Sep 2018 – Aug 2021</span></div>
+        <ul>
+          <li>Built trip-service features and a multithreaded simulator for a fleet-tracking and driver-scoring platform.</li>
+          <li>Used GraphHopper and Google APIs to compute per-state distance from GPS traces, within API point limits.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head"><span class="num">03</span><h2>Toolkit</h2></div>
+    <dl class="skills">
+      <dt>Languages</dt><dd><span class="chip">Java</span><span class="chip">Python</span><span class="chip">SQL</span></dd>
+      <dt>Frameworks</dt><dd><span class="chip">Spring Boot</span><span class="chip">Spring Batch</span><span class="chip">Hibernate/JPA</span><span class="chip">Google ADK</span></dd>
+      <dt>Cloud</dt><dd><span class="chip">GCP · Cloud Run</span><span class="chip">Pub/Sub</span><span class="chip">BigQuery</span><span class="chip">OCI</span><span class="chip">Kubernetes</span><span class="chip">Docker</span></dd>
+      <dt>Data</dt><dd><span class="chip">PostgreSQL/PostGIS</span><span class="chip">Elasticsearch</span><span class="chip">Redis</span><span class="chip">Kafka</span><span class="chip">MongoDB</span></dd>
+      <dt>Practice</dt><dd><span class="chip">Distributed systems</span><span class="chip">Caching</span><span class="chip">Concurrency</span><span class="chip">Observability</span></dd>
+    </dl>
+  </section>
+
+  <div class="contact" id="contact">
+    <div>
+      <h2>Let's talk</h2>
+      <p>I'm happy to talk about backend architecture, geo-spatial data or putting LLM agents into production.</p>
+    </div>
+    <div class="links">
+      <a class="btn" href="mailto:nirajkmr28@gmail.com">nirajkmr28@gmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/niraj-kumar-67b840100/">LinkedIn →</a>
+    </div>
+  </div>
+
+  <footer><span>© 2026 Niraj Kumar</span><span>Bengaluru, India</span></footer>
+</main>
+</body>
+</html>
