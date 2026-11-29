@@ -131,8 +131,8 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14px;display:flex;justif
   <div class="stats">
     <div class="stat"><b>8 yrs</b><span>building backend systems</span></div>
     <div class="stat"><b>7.5×</b><span>faster campaign planning</span></div>
-    <div class="stat"><b>1.18M</b><span>screens moved to PostGIS</span></div>
     <div class="stat"><b>9M</b><span>receipts processed in 20 days</span></div>
+    <div class="stat"><b>30%</b><span>less database load at Oracle</span></div>
   </div>
 
   <section id="work">
@@ -145,16 +145,16 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14px;display:flex;justif
         <div class="result">220 offline tests · 32/32 live evals</div>
       </article>
       <article class="card">
-        <span class="tag">Factori · Geo-spatial data</span>
-        <h3>1.18M-screen inventory, BigQuery → Postgres + PostGIS</h3>
-        <p>Compared five data stores, then built workspace-partitioned tables, a GIN facet index, trigram search and MVT vector tiles.</p>
-        <div class="result">Search payload 167 MB → 83 MB</div>
-      </article>
-      <article class="card">
         <span class="tag">Factori · Performance</span>
         <h3>Campaign planner latency</h3>
         <p>Ran BigQuery jobs in parallel, batched SQL and chunked Elasticsearch queries. Also caught a silent failure that returned all-zero audience scores.</p>
         <div class="result">952 s → 127 s (7.5× faster)</div>
+      </article>
+      <article class="card">
+        <span class="tag">Factori · Event-driven</span>
+        <h3>Signup fraud-verification service</h3>
+        <p>Pub/Sub, Cloud Run with headless Chromium, DNS and threat-intel checks, and OIDC callbacks. A dead-letter queue and bounded retries replaced checks that used to run inside the signup request.</p>
+        <div class="result">Automatic retries and a review state</div>
       </article>
       <article class="card">
         <span class="tag">Oracle Health · Caching</span>
