@@ -130,7 +130,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14px;display:flex;justif
 
   <div class="stats">
     <div class="stat"><b>8 yrs</b><span>building backend systems</span></div>
-    <div class="stat"><b>7.5×</b><span>faster campaign planning</span></div>
+    <div class="stat"><b>8.6×</b><span>faster campaign planning</span></div>
     <div class="stat"><b>9M</b><span>receipts processed in 20 days</span></div>
     <div class="stat"><b>30%</b><span>less database load at Oracle</span></div>
   </div>
@@ -141,20 +141,20 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14px;display:flex;justif
       <article class="card">
         <span class="tag">Factori · LLM agents</span>
         <h3>Media-planning agent on Gemini and Google ADK</h3>
-        <p>Turns plain-English briefs into map filters and scored media plans using 23 tools on Cloud Run. Spend consent, grounded numbers and guardrails are enforced in code, not in the prompt.</p>
-        <div class="result">220 offline tests · 32/32 live evals</div>
+        <p>Turns plain-English briefs into map filters and scored media plans using 24 tools on Cloud Run. Spend consent, grounded numbers and guardrails are enforced in code, not in the prompt.</p>
+        <div class="result">258 offline tests · 51-case live suite</div>
       </article>
       <article class="card">
         <span class="tag">Factori · Performance</span>
         <h3>Campaign planner latency</h3>
-        <p>Ran BigQuery jobs in parallel, batched SQL and chunked Elasticsearch queries. Also caught a silent failure that returned all-zero audience scores.</p>
-        <div class="result">952 s → 127 s (7.5× faster)</div>
+        <p>Collapsed ~303 sequential BigQuery jobs into 3 and 419 database round trips into 1. Also fixed an Elasticsearch limit that silently zeroed every audience-match score.</p>
+        <div class="result">952 s → ~110 s (8.6× faster)</div>
       </article>
       <article class="card">
-        <span class="tag">Factori · Event-driven</span>
-        <h3>Signup fraud-verification service</h3>
-        <p>Pub/Sub, Cloud Run with headless Chromium, DNS and threat-intel checks, and OIDC callbacks. A dead-letter queue and bounded retries replaced checks that used to run inside the signup request.</p>
-        <div class="result">Automatic retries and a review state</div>
+        <span class="tag">Factori · Security</span>
+        <h3>Workspace API keys</h3>
+        <p>Replaced a pool of plain-text keys with 32-byte random keys, an HMAC-SHA256 hash for verification, an AES-256-GCM copy for retrieval, and versioned rotation in Secret Manager.</p>
+        <div class="result">26/26 dev checks · 45/45 production key checks</div>
       </article>
       <article class="card">
         <span class="tag">Oracle Health · Caching</span>
@@ -171,8 +171,8 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14px;display:flex;justif
       <div class="job now">
         <div class="job-top"><h3>Senior Software Engineer · <span class="co">Factori</span></h3><span class="when">May 2026 – now</span></div>
         <ul>
-          <li><strong>Sole backend engineer for the OOH Planner:</strong> 40+ REST APIs for inventory search, packages, audience insights and a campaign planner that ranks screens by audience, traffic and daypart.</li>
-          <li>Designed a <strong>signup fraud-verification service</strong> on Pub/Sub and Cloud Run with headless Chromium, DNS and threat-intel checks, and a DLQ.</li>
+          <li>Designed the <strong>OOH Planner API contract (36 endpoints)</strong> and built a campaign recommendation engine that ranks H3 hexes by audience, traffic and time-of-day fit.</li>
+          <li>Built <strong>workspace API keys</strong> (HMAC-SHA256, AES-256-GCM, Secret Manager rotation) and plan-limit enforcement with a 429 contract.</li>
           <li>Rebuilt the <strong>CM360 offline-conversions pipeline</strong> on OAuth2 and dfareporting v5 (~1.45M conversions per pixel per week).</li>
         </ul>
       </div>
