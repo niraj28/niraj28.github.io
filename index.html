@@ -118,7 +118,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14px;display:flex;justif
     <div>
       <p class="eyebrow">Senior Backend Engineer · Factori · Bengaluru</p>
       <h1>Niraj Kumar</h1>
-      <p class="lede">I build <strong>high-scale Java and Spring services</strong> on GCP and OCI: geo-spatial data platforms, distributed caches, event-driven pipelines and <strong>production LLM agents</strong>.</p>
+      <p class="lede">I build <strong>reliable, high-traffic Java backend systems</strong>: APIs, caching, data pipelines on Google Cloud and, most recently, an <strong>AI planning assistant</strong> that turns a plain-English brief into an ad campaign plan.</p>
       <div class="ctas">
         <a class="btn primary" href="mailto:nirajkmr28@gmail.com">Email me</a>
         <a class="btn" href="https://www.linkedin.com/in/niraj-kumar-67b840100/">LinkedIn</a>
@@ -140,26 +140,26 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14px;display:flex;justif
     <div class="work">
       <article class="card">
         <span class="tag">Factori · LLM agents</span>
-        <h3>Media-planning agent on Gemini and Google ADK</h3>
-        <p>Turns plain-English briefs into map filters and scored media plans using 24 tools on Cloud Run. Spend consent, grounded numbers and guardrails are enforced in code, not in the prompt.</p>
-        <div class="result">258 offline tests · 51-case live suite</div>
+        <h3>AI campaign-planning assistant</h3>
+        <p>Built on Google Gemini with 24 tools, it turns a plain-English brief into a media plan. Its safety rules are enforced in code: it asks before any paid action, cannot delete data and flags any number it did not get from real data.</p>
+        <div class="result">258 automated tests · 51 live test cases</div>
       </article>
       <article class="card">
         <span class="tag">Factori · Performance</span>
-        <h3>Campaign planner latency</h3>
-        <p>Collapsed ~303 sequential BigQuery jobs into 3 and 419 database round trips into 1. Also fixed an Elasticsearch limit that silently zeroed every audience-match score.</p>
-        <div class="result">952 s → ~110 s (8.6× faster)</div>
+        <h3>Faster campaign plans</h3>
+        <p>Combined ~300 separate database queries into 3, so a city-wide plan now takes under 2 minutes instead of about 16. Also fixed a hidden bug that was silently returning zero audience scores.</p>
+        <div class="result">~16 min → under 2 min (8.6× faster)</div>
       </article>
       <article class="card">
         <span class="tag">Factori · Security</span>
-        <h3>Workspace API keys</h3>
-        <p>Replaced a pool of plain-text keys with 32-byte random keys, an HMAC-SHA256 hash for verification, an AES-256-GCM copy for retrieval, and versioned rotation in Secret Manager.</p>
-        <div class="result">26/26 dev checks · 45/45 production key checks</div>
+        <h3>Secure customer API keys</h3>
+        <p>Replaced shared, plain-text API keys with secure per-customer keys that are encrypted, can be rotated and are rate-limited.</p>
+        <div class="result">Passed all 26 dev checks and 45 production key checks</div>
       </article>
       <article class="card">
         <span class="tag">Oracle Health · Caching</span>
-        <h3>Two-layer distributed cache for authorization</h3>
-        <p>Caffeine L1 plus OCI Redis L2 with negative caching, TTLs and fallbacks. Moved break-the-glass sessions to a TTL-based, L2-first design.</p>
+        <h3>Faster patient-record access checks</h3>
+        <p>Designed a two-level cache (in-memory plus Redis) for Oracle Health's service that decides who can see patient records, and moved emergency-access sessions out of the database.</p>
         <div class="result">30% less database load</div>
       </article>
     </div>
@@ -171,30 +171,30 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14px;display:flex;justif
       <div class="job now">
         <div class="job-top"><h3>Senior Software Engineer · <span class="co">Factori</span></h3><span class="when">May 2026 – now</span></div>
         <ul>
-          <li>Designed the <strong>OOH Planner API contract (36 endpoints)</strong> and built a campaign recommendation engine that ranks H3 hexes by audience, traffic and time-of-day fit.</li>
-          <li>Built <strong>workspace API keys</strong> (HMAC-SHA256, AES-256-GCM, Secret Manager rotation) and plan-limit enforcement with a 429 contract.</li>
-          <li>Rebuilt the <strong>CM360 offline-conversions pipeline</strong> on OAuth2 and dfareporting v5 (~1.45M conversions per pixel per week).</li>
+          <li>Designed the <strong>API for a billboard-advertising planner (36 endpoints)</strong> and built a recommendation engine that picks the best billboard locations by audience, traffic and time of day.</li>
+          <li>Built <strong>secure per-customer API keys</strong> and replaced pay-per-request charging with plan-based usage limits.</li>
+          <li>Fixed the <strong>Google Campaign Manager 360 conversion upload</strong> so long jobs no longer fail when login tokens expire (~1.45M conversions per week per tracking pixel).</li>
         </ul>
       </div>
       <div class="job">
         <div class="job-top"><h3>Senior Member of Technical Staff · <span class="co">Oracle Health</span></h3><span class="when">Apr 2024 – May 2026</span></div>
         <ul>
-          <li>On Oracle Health's authorization platform (OHPA and US Federal VA programs), designed a Caffeine + OCI Redis cache that <strong>cut database load by 30%</strong>, and added cache metrics to authorization flows.</li>
-          <li>Led the Detailed Design Review for scalability, security and cross-region architecture, and the Splunk → OCI Logging Analytics gap analysis.</li>
+          <li>Designed a two-level cache for the service that decides who can see patient records (Oracle Health and US Federal VA programs), which <strong>cut database load by 30%</strong>.</li>
+          <li>Led the design and security reviews for scaling the system across regions, and designed the move of a high-volume logging system from Splunk to Oracle Cloud.</li>
         </ul>
       </div>
       <div class="job">
         <div class="job-top"><h3>Software Engineer 2 · <span class="co">Quotient Technology</span></h3><span class="when">Aug 2021 – Apr 2024</span></div>
         <ul>
-          <li>Built a multithreaded Spring Batch job that <strong>processed 9M receipts into Kafka</strong> within a 20-day deadline.</li>
-          <li><strong>Cut high-response-time incidents by 60%</strong> by fixing latency and OOM issues with Grafana, GCeasy and FastThread.</li>
+          <li>Built a multithreaded batch job that <strong>processed 9 million receipts</strong> within a 20-day deadline.</li>
+          <li><strong>Cut slow-response incidents by 60%</strong> by fixing latency and memory issues in production.</li>
         </ul>
       </div>
       <div class="job">
         <div class="job-top"><h3>Software Engineer · <span class="co">Azuga</span></h3><span class="when">Sep 2018 – Aug 2021</span></div>
         <ul>
           <li>Built trip-service features and a multithreaded load-testing simulator for a fleet-tracking and driver-scoring platform.</li>
-          <li>Used GraphHopper and Google APIs to compute per-state distance from GPS traces, within API point limits.</li>
+          <li>Used mapping APIs (GraphHopper and Google) to work out how far each vehicle travelled in each state from its GPS data.</li>
         </ul>
       </div>
     </div>
@@ -214,7 +214,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14px;display:flex;justif
   <div class="contact" id="contact">
     <div>
       <h2>Let's talk</h2>
-      <p>I'm happy to talk about backend architecture, geo-spatial data or putting LLM agents into production.</p>
+      <p>I'm happy to talk about backend systems, location data or putting AI assistants into production.</p>
     </div>
     <div class="links">
       <a class="btn" href="mailto:nirajkmr28@gmail.com">nirajkmr28@gmail.com</a>
