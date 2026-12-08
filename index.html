@@ -147,7 +147,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14px;display:flex;justif
       <article class="card">
         <span class="tag">Factori · Security</span>
         <h3>Secure customer API keys</h3>
-        <p>Replaced shared, plain-text API keys with secure per-customer keys that are encrypted, can be rotated and are rate-limited.</p>
+        <p>Replaced shared, plain-text API keys with secure per-customer keys that are HMAC-signed, encrypted, rotatable and rate-limited, with the signing secrets kept in Google Secret Manager.</p>
         <div class="result">Passed all 26 dev checks and 45 production key checks</div>
       </article>
       <article class="card">
@@ -166,7 +166,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14px;display:flex;justif
         <div class="job-top"><h3>Senior Software Engineer · <span class="co">Factori</span></h3><span class="when">May 2026 – now</span></div>
         <ul>
           <li>Designed the <strong>API for a billboard-advertising planner (36 endpoints)</strong> and built a recommendation engine that picks the best billboard locations by audience, traffic and time of day.</li>
-          <li>Built <strong>secure per-customer API keys</strong> and replaced pay-per-request charging with plan-based usage limits.</li>
+          <li>Built <strong>secure per-customer API keys</strong> (HMAC-signed, secrets in Google Secret Manager) and replaced pay-per-request charging with plan-based usage limits.</li>
           <li>Fixed the <strong>Google Campaign Manager 360 conversion upload</strong> so long jobs no longer fail when login tokens expire (~1.45M conversions per week per tracking pixel).</li>
         </ul>
       </div>
